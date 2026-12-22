@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কুল পাসওয়ার্ড জেনারেটর | Password Generator</title>
+  <meta name="description" content="রিয়েল-টাইম পাসওয়ার্ড স্ট্রেংথ অ্যানালাইসিস ও গ্রাফসহ ফ্রি পাসওয়ার্ড জেনারেটর" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <h1>🔐 কুল <span class="grad-text">পাসওয়ার্ড জেনারেটর</span></h1>
+      <p class="subtitle">শক্তিশালী পাসওয়ার্ড তৈরি করুন — রিয়েল-টাইমে স্ট্রেংথ দেখুন গ্রাফ ও অ্যানিমেশনে</p>
+    </header>
+
+    <section class="card glass" aria-label="পাসওয়ার্ড জেনারেটর">
+      <div class="pw-display">
+        <output id="passwordOutput" class="pw-output" aria-live="polite">••••••••••••</output>
+        <div class="pw-actions">
+          <button id="copyBtn" class="icon-btn" type="button" title="কপি করুন" aria-label="পাসওয়ার্ড কপি করুন">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="regenBtn" class="icon-btn" type="button" title="আবার তৈরি করুন" aria-label="নতুন পাসওয়ার্ড তৈরি করুন">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button id="generateBtn" class="primary-btn" type="button">✨ নতুন পাসওয়ার্ড তৈরি করুন</button>
+
+      <div class="options">
+        <div class="option length-option">
+          <label for="lengthRange">দৈর্ঘ্য: <strong id="lengthValue">16</strong></label>
+          <input type="range" id="lengthRange" min="4" max="64" value="16" />
+        </div>
+        <div class="checkbox-grid">
+          <label class="check"><input type="checkbox" id="optUpper" checked /><span>বড় হাতের অক্ষর (A–Z)</span></label>
+          <label class="check"><input type="checkbox" id="optLower" checked /><span>ছোট হাতের অক্ষর (a–z)</span></label>
+          <label class="check"><input type="checkbox" id="optNumber" checked /><span>সংখ্যা (0–9)</span></label>
+          <label class="check"><input type="checkbox" id="optSymbol" checked /><span>বিশেষ চিহ্ন (!@#$)</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card glass" aria-label="পাসওয়ার্ড স্ট্রেংথ">
+      <h2>রিয়েল-টাইম স্ট্রেংথ অ্যানালাইসিস</h2>
+      <div class="strength-wrap">
+        <div class="gauge-box">
+          <canvas id="gaugeCanvas" width="180" height="180" aria-hidden="true"></canvas>
+          <div class="gauge-label">
+            <span id="strengthScore" class="strength-score">—</span>
+            <span id="strengthText" class="strength-text">তৈরি করুন বা টাইপ করুন</span>
+          </div>
+        </div>
+        <ul class="stats">
+          <li><span>এন্ট্রপি</span><strong id="statEntropy">0 bits</strong></li>
+          <li><span>আনুমানিক ভেঙ্গে ফেলার সময়</span><strong id="statCrack">—</strong></li>
+          <li><span>ক্যারেক্টার সেট</span><strong id="statCharset">0</strong></li>
+        </ul>
+      </div>
+
+      <div class="graph-box">
+        <h3>লাইভ স্ট্রেংথ গ্রাফ <span class="live-dot" title="লাইভ"></span></h3>
+        <canvas id="graphCanvas" width="640" height="160" aria-label="স্ট্রেংথ হিস্ট্রি গ্রাফ"></canvas>
+      </div>
+    </section>
+
+    <section class="card glass" aria-label="নিজের পাসওয়ার্ড টেস্ট করুন">
+      <h2>🔍 নিজের পাসওয়ার্ড টেস্ট করুন</h2>
+      <p class="hint">টাইপ করা মাত্রই স্ট্রেংথ লাইভ আপডেট হবে (কিছুই সংরক্ষিত হয় না)</p>
+      <input type="text" id="testInput" class="test-input" placeholder="এখানে আপনার পাসওয়ার্ড লিখুন…" autocomplete="off" spellcheck="false" />
+    </section>
+
+    <footer class="footer">
+      <p>🥷 সমস্ত কাজ আপনার ব্রাউজারেই হয় — কোনো ডেটা কোথাও পাঠানো হয় না।</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
